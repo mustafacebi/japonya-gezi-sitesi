@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Japonya gezisi hakkında bilgi isteme formu.">
+  <title>Bilgi Al | Japonya Rotası</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="ust">
+    <div class="kapsayici">
+      <a class="logo" href="index.html">Japonya <span>Rotası</span></a>
+      <nav aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="gezilecek-yerler.html">Gezilecek Yerler</a></li>
+          <li><a href="yemek.html">Yeme İçme</a></li>
+          <li><a href="iletisim.html" aria-current="page">Bilgi Al</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="baslik">
+      <div class="kapsayici">
+        <h1>Bilgi Al</h1>
+        <p>Gezi planını anlat, sana uygun rotayı konuşalım.</p>
+      </div>
+    </div>
+
+    <section>
+      <div class="kapsayici iki-sutun">
+        <form id="bilgi-formu">
+          <h2>Bilgi isteme formu</h2>
+
+          <label for="ad">Ad Soyad</label>
+          <input type="text" id="ad" name="ad" autocomplete="name" required>
+
+          <label for="eposta">E-posta</label>
+          <input type="email" id="eposta" name="eposta" autocomplete="email" required>
+
+          <label for="ay">Gitmek istediğin mevsim</label>
+          <select id="ay" name="mevsim" required>
+            <option value="">Seç...</option>
+            <option>İlkbahar (sakura)</option>
+            <option>Yaz</option>
+            <option>Sonbahar (kızıl yapraklar)</option>
+            <option>Kış</option>
+          </select>
+
+          <label for="kisi">Kişi sayısı</label>
+          <input type="number" id="kisi" name="kisi" min="1" max="20" value="1" required>
+
+          <fieldset>
+            <legend>En çok ne ilgini çekiyor?</legend>
+            <label class="secenek"><input type="checkbox" name="ilgi" value="doga"> Doğa</label>
+            <label class="secenek"><input type="checkbox" name="ilgi" value="tarih"> Tapınaklar ve tarih</label>
+            <label class="secenek"><input type="checkbox" name="ilgi" value="sehir"> Şehir hayatı</label>
+            <label class="secenek"><input type="checkbox" name="ilgi" value="yemek"> Yemek</label>
+          </fieldset>
+
+          <label for="mesaj">Mesajın</label>
+          <textarea id="mesaj" name="mesaj" rows="5" required></textarea>
+
+          <button class="dugme" type="submit">Gönder</button>
+          <p class="sonuc" id="sonuc" role="status"></p>
+        </form>
+
+        <aside class="yan-bilgi">
+          <h2>Gitmeden önce</h2>
+          <dl>
+            <div><dt>Para birimi</dt><dd>Japon yeni. Küçük dükkânlar için yanında nakit bulundur.</dd></div>
+            <div><dt>Saat farkı</dt><dd>Japonya, Türkiye'den 6 saat ileridedir.</dd></div>
+            <div><dt>Priz</dt><dd>Düz iki uçlu (A tipi), 100 volt. Dönüştürücü al.</dd></div>
+            <div><dt>Ulaşım</dt><dd>Suica veya Pasmo kartı metroda işini kolaylaştırır.</dd></div>
+            <div><dt>Bahşiş</dt><dd>Bahşiş verme alışkanlığı yoktur.</dd></div>
+            <div><dt>Vize</dt><dd>Güncel giriş şartlarını Japonya Büyükelçiliğinden kontrol et.</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="kapsayici">
+      <p>Japonya Rotası · Mustafa Emin Çebi · Web sitesi ödevi</p>
+      <p><a href="index.html">Ana sayfaya dön</a></p>
+    </div>
+  </footer>
+
+  <script src="js/form.js"></script>
+</body>
+</html>

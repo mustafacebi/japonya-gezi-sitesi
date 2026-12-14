@@ -1,0 +1,571 @@
+/* 1) Renkler tek yerde: buradan değiştirince tüm site değişir */
+:root {
+  --krem: #fdf6ec;
+  --beyaz: #fffdf9;
+  --kahve: #3b2418;
+  --kahve-acik: #7a5a48;
+  --kiremit: #b83a18;
+  --turuncu: #e8782f;
+  --sakura: #f8dcd4;
+  --cizgi: #e3cbb8;
+  --japon: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+}
+
+/* 2) Genel ayarlar */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--krem);
+  color: var(--kahve);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.65;
+}
+
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 1.8rem;
+  margin-bottom: 0.75rem;
+}
+
+/* Başlık altındaki kısa fırça çizgisi */
+section h2::after,
+.yan-bilgi h2::after,
+form h2::after {
+  content: "";
+  display: block;
+  width: 2.75rem;
+  height: 3px;
+  margin-top: 0.5rem;
+  background: var(--kiremit);
+}
+
+h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.4rem;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--kiremit);
+}
+
+.kapsayici {
+  width: min(1080px, 92%);
+  margin: 0 auto;
+}
+
+/* 3) Üst menü (flexbox: öğeleri yan yana dizer) */
+.ust {
+  background: var(--beyaz);
+  border-bottom: 1px solid var(--kahve);
+  box-shadow: 0 3px 0 var(--beyaz), 0 4px 0 var(--kiremit); /* ince çift çizgi */
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.ust .kapsayici {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.8rem 0;
+}
+
+.logo {
+  font-family: Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: bold;
+  color: var(--kahve);
+  text-decoration: none;
+}
+
+/* Logonun yanındaki küçük mühür: "日" (Japonya'nın ilk harfi) */
+.logo::before {
+  content: "日";
+  display: inline-block;
+  width: 1.9rem;
+  margin-right: 0.55rem;
+  border-radius: 3px;
+  background: var(--kiremit);
+  color: var(--beyaz);
+  font: 1.1rem/1.9rem var(--japon);
+  text-align: center;
+  vertical-align: 2px;
+}
+
+.logo span {
+  color: var(--kiremit);
+}
+
+nav ul,
+.rota ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  list-style: none;
+}
+
+nav a {
+  display: block;
+  padding: 0.3rem 0;
+  border-bottom: 3px solid transparent;
+  color: var(--kahve);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+nav a:hover {
+  border-bottom-color: var(--turuncu);
+}
+
+/* Bulunduğun sayfanın menü öğesinin altı çizili */
+nav a[aria-current="page"] {
+  border-bottom-color: var(--kiremit);
+  color: var(--kiremit);
+}
+
+/* 4) Büyük giriş görseli */
+.kapak {
+  min-height: 72vh;
+  display: flex;
+  align-items: flex-end;
+  background:
+    linear-gradient(to top, rgba(59, 36, 24, 0.88), rgba(59, 36, 24, 0.05) 65%),
+    url("../images/fuji.jpg") center / cover;
+  color: var(--beyaz);
+  padding-bottom: 3rem;
+}
+
+.kapak h1 {
+  font-size: clamp(2.2rem, 6vw, 4rem);
+}
+
+.kapak p {
+  max-width: 34rem;
+  margin: 0.75rem 0 1.5rem;
+  font-size: 1.15rem;
+}
+
+.dugme {
+  display: inline-block;
+  background: var(--turuncu);
+  color: var(--kahve);
+  font: inherit;
+  font-weight: 700;
+  padding: 0.75rem 1.6rem;
+  border: 1px solid var(--kahve);
+  border-radius: 3px;
+  box-shadow: 4px 4px 0 var(--kahve);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.kapsayici > p + p > .dugme {
+  margin-top: 1rem;
+}
+
+.dugme:hover {
+  background: #f59147;
+}
+
+section {
+  padding: 3.5rem 0;
+}
+
+.koyu {
+  background: var(--sakura);
+}
+
+/* 5) Kartlar (grid: ekran genişliğine göre sütun sayısı kendiliğinden ayarlanır) */
+.kartlar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.75rem;
+  margin-top: 1.5rem;
+}
+
+.kart {
+  background: var(--beyaz);
+  border: 1px solid var(--cizgi);
+  border-radius: 3px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.kart:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 8px 8px 0 var(--sakura);
+}
+
+.kart img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-bottom: 3px solid var(--kiremit);
+}
+
+.kart div {
+  padding: 1.1rem 1.2rem 1.3rem;
+}
+
+/* Japonca adlar */
+.kanji {
+  font-family: var(--japon);
+  font-weight: normal;
+  color: var(--kiremit);
+}
+
+h3 .kanji {
+  font-size: 0.95rem;
+  margin-left: 0.35rem;
+  opacity: 0.75;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 2px solid var(--kahve);
+  border-bottom: 2px solid var(--kahve);
+  margin-top: 1.25rem;
+}
+
+th, td {
+  text-align: left;
+  padding: 0.75rem 1rem 0.75rem 0;
+  border-bottom: 1px solid var(--cizgi);
+}
+
+th {
+  border-bottom-color: var(--kahve);
+  font-family: Georgia, serif;
+}
+
+/* 6) Sayfa başlığı (alt sayfalar), alt kenarı dalgalı */
+.baslik {
+  position: relative;
+  background: var(--kiremit);
+  color: var(--beyaz);
+  padding: 2.75rem 0 2.25rem;
+  margin-bottom: 14px;
+}
+
+.baslik::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background: radial-gradient(circle at 14px 0, var(--kiremit) 13px, transparent 14px) repeat-x;
+  background-size: 28px 14px;
+}
+
+.baslik h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+/* 7) Gezilecek yerler: rota menüsü, altında resim ve yazı yan yana */
+.rota {
+  margin-top: 1.5rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--cizgi);
+  border-bottom: 1px solid var(--cizgi);
+}
+
+.rota a {
+  color: var(--kahve);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.rota a:hover {
+  border-bottom-color: var(--kiremit);
+}
+
+.yer {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+  padding: 3rem 0;
+  border-bottom: 1px solid var(--cizgi);
+  scroll-margin-top: 5rem;
+}
+
+/* Ayırıcı çizginin ortasındaki küçük baklava */
+.yer::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  background: var(--kiremit);
+  transform: rotate(45deg);
+}
+
+.yer:last-of-type {
+  border-bottom: none;
+}
+
+.yer:last-of-type::after {
+  display: none;
+}
+
+.yer:nth-of-type(even) figure {
+  order: 2;
+}
+
+/* Fotoğrafın arkasında kaydırılmış renkli çerçeve */
+.yer img {
+  width: 100%;
+  border-radius: 2px;
+  box-shadow: -12px 12px 0 var(--sakura);
+}
+
+.yer:nth-of-type(even) img {
+  box-shadow: 12px 12px 0 var(--sakura);
+}
+
+.yer figcaption {
+  margin-top: 1.25rem;
+}
+
+figcaption {
+  font-size: 0.8rem;
+  color: var(--kahve-acik);
+}
+
+/* Yazının sağında dikey Japonca ad */
+.yer > div {
+  position: relative;
+  padding-right: 3.5rem;
+}
+
+.yer .kanji {
+  position: absolute;
+  top: 0;
+  right: 0;
+  writing-mode: vertical-rl;
+  font-size: 1.6rem;
+  letter-spacing: 0.2em;
+  padding-left: 0.4rem;
+  border-left: 1px solid var(--kiremit);
+}
+
+/* Gezgin notu: kutu yerine küçük kırmızı mühür (hanko) ve italik yazı */
+.ipucu {
+  position: relative;
+  min-height: 2.4rem;
+  margin-top: 1.25rem;
+  padding-left: 3.5rem;
+  font-family: Georgia, serif;
+  font-style: italic;
+  color: var(--kahve-acik);
+}
+
+.ipucu::before {
+  content: "旅"; /* yolculuk */
+  position: absolute;
+  top: 0.15rem;
+  left: 0;
+  width: 2.4rem;
+  border: 2px solid var(--kiremit);
+  border-radius: 6px;
+  color: var(--kiremit);
+  font: normal 1.35rem/2.2rem var(--japon);
+  text-align: center;
+  transform: rotate(-7deg);
+}
+
+.yemek .ipucu::before {
+  content: "食"; /* yemek */
+}
+
+/* Yeme içme sayfası */
+.kaynak {
+  font-size: 0.75rem;
+  color: var(--kahve-acik);
+  margin-top: 0.75rem;
+}
+
+.koyu .yer {
+  border-bottom-color: var(--beyaz);
+}
+
+.koyu .yer img {
+  box-shadow: -12px 12px 0 var(--beyaz);
+}
+
+.koyu .yer:nth-of-type(even) img {
+  box-shadow: 12px 12px 0 var(--beyaz);
+}
+
+.koyu .yer:last-of-type {
+  border-bottom: none;
+}
+
+/* Sofra adabı: Japon rakamlarıyla numaralı liste */
+.liste {
+  max-width: 40rem;
+  margin-top: 1rem;
+  padding-left: 1.75rem;
+  list-style-type: cjk-ideographic;
+}
+
+.liste li {
+  padding: 0.6rem 0 0.6rem 0.5rem;
+  border-bottom: 1px solid var(--cizgi);
+}
+
+.liste li::marker {
+  color: var(--kiremit);
+  font-family: var(--japon);
+}
+
+/* 5 kart: 3 + 2 ortalı dizilsin */
+.kartlar.yemekler {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.yemekler .kart {
+  flex: 0 1 320px;
+}
+
+/* 8) Form */
+.iki-sutun {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+form, .yan-bilgi {
+  background: var(--beyaz);
+  padding: 1.75rem;
+  border: 1px solid var(--cizgi);
+  border-radius: 3px;
+  box-shadow: 10px 10px 0 var(--sakura);
+}
+
+label, legend {
+  display: block;
+  font-weight: 600;
+  margin: 1rem 0 0.35rem;
+}
+
+input, select, textarea {
+  width: 100%;
+  font: inherit;
+  color: var(--kahve);
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--cizgi);
+  border-bottom-width: 2px;
+  border-radius: 3px;
+  background: var(--beyaz);
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 3px solid var(--turuncu);
+  border-color: var(--turuncu);
+}
+
+fieldset {
+  border: none;
+  margin-top: 1rem; /* legend üstteki kutuya yapışmasın */
+}
+
+.secenek {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 1.25rem 0 0;
+  font-weight: 400;
+}
+
+.secenek input {
+  width: auto;
+}
+
+form .dugme {
+  margin-top: 1.5rem;
+}
+
+.sonuc {
+  margin-top: 1rem;
+  font-weight: 600;
+  color: var(--kiremit);
+}
+
+/* "Gitmeden önce" listesi */
+.yan-bilgi dl {
+  margin-top: 0.75rem;
+}
+
+.yan-bilgi dl div {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  gap: 0.75rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--cizgi);
+}
+
+.yan-bilgi dl div:last-child {
+  border-bottom: none;
+}
+
+.yan-bilgi dt {
+  font-family: Georgia, serif;
+  font-style: italic;
+  color: var(--kiremit);
+}
+
+/* 9) Alt bilgi */
+footer {
+  background: var(--kahve);
+  border-top: 3px double var(--turuncu);
+  color: var(--krem);
+  text-align: center;
+  padding: 1.75rem 0;
+  font-size: 0.9rem;
+}
+
+footer a {
+  color: var(--turuncu);
+}
+
+/* 10) Dar ekranlar (telefon): yan yana olanlar alt alta */
+@media (max-width: 720px) {
+  .yer, .iki-sutun {
+    grid-template-columns: 1fr;
+  }
+
+  .yer:nth-of-type(even) figure {
+    order: 0;
+  }
+
+  .ust {
+    position: static;
+  }
+}
