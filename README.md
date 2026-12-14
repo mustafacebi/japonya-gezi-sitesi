@@ -1,6 +1,6 @@
 # Japonya Rotası
 
-Japonya'yı tanıtan, HTML ve CSS ile hazırlanmış dört sayfalık bir gezi sitesi. Web sitesi geliştirme ödevi (Seçenek A, bireysel).
+Japonya'yı tanıtan, HTML, CSS ve az miktarda JavaScript ile hazırlanmış dört sayfalık bir gezi sitesi. Web sitesi geliştirme ödevi (Seçenek A, bireysel).
 
 **Öğrenci:** Mustafa Emin Çebi
 
